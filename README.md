@@ -1,86 +1,32 @@
-# Redis instance on remote server. Case is used on Ubuntu
+# srv-redis
 
-## Install Docker:
-[Get Docker CE for Ubuntu | Docker Documentation](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+Docker Compose setup to run a password-protected Redis on a remote Ubuntu server.
 
-```
-sudo apt-get update
+- For anyone who wants a small Redis container on their own server.
+- Uses Docker Compose, Make and [humble-cli](https://github.com/marcopeg/humble-cli) (a Docker Compose wrapper).
+- Runs the `redis:5.0.5` image.
 
-sudo apt-get install \
-    apt-transport-https \
-    ca-certificates \
-    curl \
-    gnupg-agent \
-    software-properties-common
+Status: old (2019), not maintained. Versions and install steps are out of date.
 
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+## Quick start
 
-sudo apt-key fingerprint 0EBFCD88
+1. Prepare the server: Docker, Docker Compose, humble-cli and Make. See [docs/server-setup.md](docs/server-setup.md).
+2. Clone the repo:
+   ```
+   git clone https://github.com/alialfredji/srv-redis.git
+   cd srv-redis
+   ```
+3. Create `.env.local` and set `REDIS_PASSWORD` (see the commented lines in `.env`).
+4. Start Redis:
+   ```
+   make start
+   ```
 
-sudo add-apt-repository \
-   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-   $(lsb_release -cs) \
-   stable"
-   
-sudo apt-get update
+## Usage
 
-sudo apt-get install docker-ce docker-ce-cli containerd.io
+- `make start`: (re)create the Redis container and follow its logs.
+- `make stop`: stop and remove the containers.
 
-sudo groupadd docker
+## Docs
 
-sudo gpasswd -a $USER docker
-
-newgrp docker
-
-docker run hello-world
-```
-
-## Install other needed modules
-
-#### Docker Compose:
-
-[From Docker docs](https://docs.docker.com/compose/install/)
-
-```
-sudo curl -L "https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-
-sudo chmod +x /usr/local/bin/docker-compose
-```
-
-#### HumbleClI
-
-```
-git clone https://github.com/marcopeg/humble-cli.git /home/ubuntu/.humble-cli
-
-sudo ln -s /home/ubuntu/.humble-cli/bin/humble.sh /usr/local/bin/humble
-```
-
-#### MakeCLI
-
-```
-sudo apt-get install make
-```
-
-#### Npm
-
-```
-sudo apt-get install npm
-```
-
-## Clone repo
-
-```
-git clone https://github.com/alialfredji/srv-redis.git
-cd srv-redis
-```
-
-and create `.env.local` with custom passwords, see what is commented out in `.env`.
-
-## Run and stop container
-
-Providing 2 simple commands:
-````
-    make start
-
-    make stop 
-````
+- [docs/server-setup.md](docs/server-setup.md): install Docker and the other tools on Ubuntu.
